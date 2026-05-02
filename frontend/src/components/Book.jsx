@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import { bookMeta, socials } from '../mock';
 
 export default function Book() {
@@ -26,6 +26,16 @@ export default function Book() {
             className="btn-lime justify-between text-[13px] md:text-[14px]"
           >
             <span className="tracking-[0.22em]">{socials.email.toUpperCase()}</span>
+            <ArrowRight size={18} />
+          </a>
+          <a
+            href={`tel:${socials.phone}`}
+            className="btn-ghost justify-between text-[13px] md:text-[14px] group"
+          >
+            <span className="flex items-center gap-3 tracking-[0.22em]">
+              <Phone size={14} className="text-[#CDFF1A]" />
+              CALL / WHATSAPP &nbsp;·&nbsp; {socials.phoneDisplay}
+            </span>
             <ArrowRight size={18} />
           </a>
           <a

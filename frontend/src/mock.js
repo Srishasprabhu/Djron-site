@@ -121,4 +121,6 @@ export const socials = {
   instagram: "https://www.instagram.com/djron_official",
   soundcloud: "https://soundcloud.com/djron_official",
   email: "bookings@djron.in",
+  phone: "+918123681717",
+  phoneDisplay: "+91 81236 81717",
 };
