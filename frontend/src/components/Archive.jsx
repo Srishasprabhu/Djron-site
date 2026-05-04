@@ -17,25 +17,49 @@ export default function Archive() {
           A handful of moments from the residency circuit. Hover for caption.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {archiveShows.map((ev) => (
             <div
               key={ev.id}
-              className="group relative overflow-hidden aspect-[16/10] cursor-pointer border border-white/5"
+              className={`group relative overflow-hidden aspect-[3/4] cursor-pointer border border-white/5 ${
+                ev.blend ? 'bg-[#1c1c20]' : 'bg-[#0a0a0b]'
+              }`}
+              style={{ isolation: 'isolate' }}
             >
+              {/* radial lime glow backdrop */}
+              <div
+                className="absolute inset-0 opacity-60 group-hover:opacity-100 transition-opacity duration-700"
+                style={{
+                  background:
+                    'radial-gradient(60% 70% at 50% 55%, rgba(205,255,26,0.18) 0%, rgba(205,255,26,0.05) 35%, transparent 70%)',
+                }}
+              />
+              {/* portrait */}
               <img
                 src={ev.image}
                 alt={ev.title}
-                className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.04] transition-all duration-700"
+                className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-[1.04] ${
+                  ev.blend ? 'mix-blend-multiply' : ''
+                }`}
+                style={
+                  ev.blend
+                    ? { filter: 'brightness(2.2) contrast(1.1)', objectPosition: 'center 30%' }
+                    : {}
+                }
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40" />
-              <div className="absolute top-5 left-6 right-6 flex items-center justify-between mono text-[11px] tracking-[0.2em] text-[#CDFF1A]">
+              {/* darken edges + bottom for legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/60" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-white/0 group-hover:ring-[#CDFF1A]/40 transition" />
+
+              {/* top meta */}
+              <div className="absolute top-5 left-6 right-6 flex items-center justify-between mono text-[11px] tracking-[0.2em] text-[#CDFF1A] z-10">
                 <span>{ev.date}</span>
-                <span className="text-white/70">{ev.tag}</span>
+                <span className="text-white/70 hidden sm:inline">{ev.tag}</span>
               </div>
-              <div className="absolute bottom-6 left-6 right-6">
-                <div className="display text-white text-2xl md:text-4xl leading-tight mb-1">
+              {/* bottom title */}
+              <div className="absolute bottom-6 left-6 right-6 z-10">
+                <div className="display text-white text-2xl md:text-3xl leading-tight mb-1">
                   {ev.title}
                 </div>
                 <div className="mono text-[11px] tracking-[0.22em] text-white/70">{ev.venue}</div>
@@ -50,7 +74,7 @@ export default function Archive() {
           rel="noreferrer"
           className="mt-10 inline-flex items-center gap-3 mono text-[13px] tracking-[0.25em] text-white/60 hover:text-[#CDFF1A]"
         >
-          ☆ FULL ARCHIVE ON <span className="text-white group-hover:text-[#CDFF1A]">INSTAGRAM</span> <ArrowUpRight size={14} />
+          ☆ FULL ARCHIVE ON <span className="text-white">INSTAGRAM</span> <ArrowUpRight size={14} />
         </a>
       </div>
     </section>
